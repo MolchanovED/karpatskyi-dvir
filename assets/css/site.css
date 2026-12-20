@@ -1,0 +1,147 @@
+/* Page CSS for Карпатський двір: only what the taste kit leaves to the page. */
+
+/* the one type moment: the place set large under the visit h2 (sections.md, Designed variety) */
+.type-moment { font: var(--display-weight) clamp(48px, 7vw, 104px)/1.02 var(--font-display); letter-spacing: -0.03em; margin: var(--s-5) 0 var(--s-7); }
+.type-moment a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .35s ease; }
+.type-moment a:hover, .type-moment a:focus-visible { background-size: 100% 2px; }
+
+/* picture-develops: the section's one photograph beside the text */
+.develop { margin: 0; overflow: hidden; height: min(620px, var(--ly-fit, 620px)); }
+.develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+
+/* a form on the surface ground, beside its text */
+.form-card { background: var(--p-surface); padding: var(--s-7); }
+.ground-surface .form-card { background: var(--p-bg); }
+@media (max-width: 639px) { .form-card { padding: var(--s-5); margin-top: var(--s-6); } }
+
+/* the detail strip under the routes */
+.strip { margin-top: var(--s-6); }
+
+/* the visit card on a phone: the photograph clear of the rows above it */
+@media (max-width: 767px) { .visit + .pl-photo { margin-top: var(--s-7); } }
+
+
+/* rows whose columns stand side by side at one height */
+.grid--eq { align-items: stretch; }
+/* a photograph inside a text column */
+.pl-photo--in { margin: var(--s-5) 0 0; }
+.develop--short { height: 300px; margin-top: var(--s-5); }
+
+/* the units: wider, lower photographs so a row of tiles fits its screen */
+#nomery { --tile-ratio: 3 / 2; }
+#kotedzhi { --tile-ratio: 2 / 1; }
+.grid > * { min-width: 0; }
+@media (max-width: 1023px) { .develop--short { height: 240px; aspect-ratio: auto; } }
+
+/* the booking page has no phone bar (its form is the action): the bar's button leaves the phone nav too */
+@media (max-width: 639px) {
+  body:not(:has(.actionbar)) .nav:not(.is-open) .nav__actions { display: none; }
+  body:not(:has(.actionbar)) .nav:not(.is-open) .nav__toggle { margin-left: auto; }
+}
+
+/* a row's line under its name runs the row's full width */
+.rows > li > .t-small { grid-column: 1 / -1; }
+
+/* home, the bath: on a phone the two photographs sit side by side under the prices */
+@media (max-width: 767px) {
+  #banya .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #banya .grid > .span-6 { grid-column: 1 / -1; }
+  #banya .grid > .pl-photo { grid-column: auto; margin-top: var(--s-6); }
+}
+
+/* ---------------------------------------------------------------- stage 3: features */
+
+/* the booking form: the dates (calendar) left, the rest right; one column on a phone */
+.form--book { gap: var(--s-6) 24px; align-items: start; }
+.form--book fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.form--book legend { padding: 0; margin-bottom: var(--s-3); }
+.book__dates, .book__side { display: grid; gap: var(--s-5); align-content: start; }
+.book__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+@media (max-width: 479px) { .book__pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* the month calendar */
+.cal { background: var(--p-surface); border-radius: var(--r-lg); padding: var(--s-5); }
+.cal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s-4); }
+.cal__title { font: var(--display-weight) var(--t-h3, 26px)/1.1 var(--font-display); text-transform: capitalize; margin: 0; }
+.cal__nav { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: background-color .2s ease, transform .1s ease; }
+.cal__nav svg, .zoom__btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cal__nav:hover:not(:disabled) { background: color-mix(in oklab, var(--ink) 8%, transparent); }
+.cal__nav:active:not(:disabled) { transform: scale(.96); }
+.cal__nav:disabled { opacity: .35; cursor: default; }
+.cal__grid { display: grid; gap: 2px; }
+.cal__row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.cal__dow { text-align: center; font-size: var(--t-label, 13px); font-weight: 500; color: var(--muted); padding-bottom: var(--s-2); }
+.cal__dow.is-high { color: var(--ink); }
+.cal__day { width: 100%; height: 44px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink); font: 500 var(--t-body)/1 var(--font-text); font-variant-numeric: tabular-nums; cursor: pointer; position: relative; transition: background-color .15s ease; }
+.cal__day.is-high::after { content: ""; position: absolute; left: 50%; bottom: 7px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; opacity: .45; }
+.cal__day:hover:not(:disabled) { background: color-mix(in oklab, var(--ink) 9%, transparent); }
+.cal__day:disabled { color: color-mix(in oklab, var(--ink) 28%, transparent); cursor: default; }
+.cal__day.is-mid { background: color-mix(in oklab, var(--p-accent) 14%, transparent); border-radius: 0; }
+.cal__day:is(.is-in, .is-out) { background: var(--p-action); color: var(--p-action-ink); }
+.cal__day:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; z-index: 1; }
+.cal__hint { margin: var(--s-4) 0 0; font-size: var(--t-small); }
+
+/* checkboxes for the extras: the whole row is the target */
+.check { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-3); min-height: 48px; padding-block: var(--s-2); border-bottom: 1px solid var(--line); cursor: pointer; font-size: var(--t-body); }
+.check input { width: 20px; height: 20px; margin: 0; accent-color: var(--p-action); }
+.check__price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* the estimate under the fields */
+.estimate { background: var(--p-surface); border-radius: var(--r-lg); padding: var(--s-5); display: grid; gap: var(--s-3); }
+.ground-surface .estimate { background: var(--p-bg); }
+.estimate > * { margin: 0; }
+.estimate .rows > li { padding-block: var(--s-2); }
+.estimate__total { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); }
+.estimate__total strong { font: var(--display-weight) calc(var(--t-h2) * .9)/1 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.estimate__note { font-size: var(--t-small); }
+.form > .estimate { grid-column: 1 / -1; }
+
+/* photographs that open larger */
+[data-zoom] { position: relative; }
+.zoom__open { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: inherit; }
+.pl-photo[data-zoom] { overflow: clip; }
+.pl-photo[data-zoom] > img { transition: transform 600ms var(--ease, ease); }
+@media (hover: hover) and (pointer: fine) { [data-zoom]:hover > img, .tile:hover > [data-zoom] > img { transform: scale(1.03); } }
+.zoom__open:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; box-shadow: inset 0 0 0 4px var(--p-bg); }
+.zoom { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--p-ink); color: var(--p-inv-ink); }
+.zoom::backdrop { background: transparent; }
+.zoom[open] { display: grid; place-items: center; animation: zoom-in .22s ease both; }
+.zoom__img { max-width: min(92vw, 1600px); max-height: 84dvh; object-fit: contain; }
+.zoom__btn { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid color-mix(in oklab, var(--p-inv-ink) 35%, transparent); border-radius: 50%; background: transparent; color: inherit; cursor: pointer; transition: background-color .2s ease; }
+.zoom__btn:hover { background: color-mix(in oklab, var(--p-inv-ink) 14%, transparent); }
+.zoom__btn:focus-visible { outline: 2px solid var(--p-inv-ink); outline-offset: 2px; }
+.zoom__close { top: var(--s-5); right: var(--s-5); }
+.zoom__prev { left: var(--s-5); top: 50%; translate: 0 -50%; }
+.zoom__next { right: var(--s-5); top: 50%; translate: 0 -50%; }
+.zoom__count { position: absolute; bottom: var(--s-5); left: 0; right: 0; margin: 0; text-align: center; font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+@media (max-width: 639px) { .zoom__prev, .zoom__next { top: auto; bottom: var(--s-4); translate: none; } .zoom__count { bottom: calc(var(--s-4) + 14px); } }
+@keyframes zoom-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .zoom[open] { animation: none; } [data-zoom] > img { transition: none; } }
+
+/* a tablet: tiles and small photographs stay side by side, and a photograph under its text is a wide crop */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .pl-photo { --pl-r: 1.8 !important; }
+  :is(#zhytlo, #nomery) .grid > .tile { grid-column: auto / span 4; }
+  #kotedzhi .grid > .tile { grid-column: auto / span 6; }
+  #banya .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #banya .grid > .span-6 { grid-column: 1 / -1; }
+  #banya .grid > .pl-photo { --pl-r: 1 !important; grid-column: auto; margin-top: var(--s-6); }
+  .strip > .pl-photo { --pl-r: 1 !important; grid-column: auto / span 3; }
+}
+
+/* a section with a form grows with its estimate and its error lines, never over the next section */
+main > .section:has(form.form) { height: auto; min-height: 100svh; }
+
+/* the kit's credits toggle, in the page's language */
+.credits > summary::after { content: "Докладніше"; }
+.credits[open] > summary::after { content: "Сховати"; }
+
+/* two fields side by side keep their boxes on one line when only one error wraps */
+.field { align-content: start; }
+:is(#banya, #tsiny) .t-label + .rows { margin-top: var(--s-2); }
+
+.faq > :last-child { border-bottom: 0; }
+@media (max-width: 1023px) { .close--type .btn--xl { height: 48px; font-size: var(--t-body); } }
+/* a mouse needs less than a thumb: six calendar weeks fit the booking screen */
+@media (min-width: 1024px) { .cal__day { height: 38px; } .book__side { gap: var(--s-4); } }
